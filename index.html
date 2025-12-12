@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTS</title>
+    <!-- আইকনের জন্য FontAwesome যুক্ত করা হলো -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f0f0;
+        }
+
+        /* Navbar Style */
+        .navbar {
+            background-color: #103c6e;
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff3333; /* Red R inside */
+        }
+        
+        .logo-text {
+            color: #d1d1d1;
+            font-weight: bold;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            border: 1px solid white;
+            border-radius: 5px;
+            padding: 2px 8px;
+        }
+
+        /* Banner Section */
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #2b57f5, #0a2d80);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .banner h2 {
+            font-weight: normal;
+            font-size: 20px;
+            line-height: 1.5;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #0000cc;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .section-header::before,
+        .section-header::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .section-header:not(:empty)::before {
+            margin-right: 10px;
+        }
+
+        .section-header:not(:empty)::after {
+            margin-left: 10px;
+        }
+
+        /* Grid Layout */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            border: 1px solid #000;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .icon-box {
+            margin-bottom: 10px;
+        }
+
+        /* Custom Icons Styles */
+        .studio-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #ff0033;
+            border-radius: 50%;
+            color: white;
+            font-size: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: serif;
+        }
+
+        .card-text {
+            font-size: 14px;
+            color: #000;
+        }
+
+        .calendar-icon {
+            font-size: 40px;
+            color: #000;
+        }
+        
+        .qr-icon {
+            font-size: 40px;
+            color: #000;
+        }
+
+        .gift-icon {
+            font-size: 40px;
+            color: #d63384; /* Pinkish color */
+        }
+        
+        .blue-bg { background-color: blue; color: white; padding: 2px; font-size: 10px; }
+
+        /* Article Section */
+        .bengali-header {
+            text-align: center;
+            color: #0000cc;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 20px 0;
+            border-bottom: 1px solid #ccc;
+            line-height: 0.1em;
+            margin: 10px 0 20px; 
+        } 
+
+        .article-image {
+            width: 100%;
+            height: 150px;
+            background-color: #ddd;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+        
+        /* Placeholder for passport image */
+        .passport-placeholder {
+            display: flex;
+            gap: 5px;
+        }
+        .pass-book {
+            width: 60px;
+            height: 80px;
+            border-radius: 4px;
+        }
+        .red-pass { background: #b91c1c; }
+        .blue-pass { background: #1e3a8a; }
+        .green-pass { background: #15803d; }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+        }
+
+        .footer-btn {
+            flex: 1;
+            background-color: #800080; /* Purple */
+            color: white;
+            border: 1px solid white;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .footer-btn:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-circle">R</div>
+        <div class="logo-text">ROHOSSO.COM</div>
+        <div class="menu-icon"><i class="fa-solid fa-bars"></i></div>
+    </nav>
+
+    <div class="container">
+        <!-- Blue Banner -->
+        <div class="banner">
+            <h2>Free Age calculation<br>Tools Available Here</h2>
+        </div>
+
+        <!-- Section Title -->
+        <div class="section-header">Our Tools</div>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+            <!-- Card 1: Studio -->
+            <div class="card">
+                <div class="icon-box studio-icon">R</div>
+                <div class="card-text">Studio package</div>
+            </div>
+
+            <!-- Card 2: Age Calc -->
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-calendar-days calendar-icon"></i>
+                    <div style="background:blue; color:white; font-size:10px; padding:2px;">Age Calculator</div>
+                </div>
+                <div class="card-text">Age Calculation</div>
+            </div>
+
+            <!-- Card 3: QR Code -->
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-qrcode qr-icon"></i>
+                </div>
+                <div class="card-text">QR Code Maker</div>
+            </div>
+
+            <!-- Card 4: Bangla Calendar -->
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-calendar-days calendar-icon"></i>
+                </div>
+                <div class="card-text">Bangla Calender</div>
+            </div>
+
+            <!-- Card 5: Birthday -->
+            <div class="card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-gift gift-icon"></i>
+                </div>
+                <div class="card-text">Birthday Maker</div>
+            </div>
+        </div>
+
+        <!-- Articles Section -->
+        <div class="section-header" style="font-family: 'SolaimanLipi', Arial, sans-serif;">আমাদের জন-প্রিয় আর্টিকেল</div>
+
+        <div class="article-image">
+            <!-- CSS দিয়ে পাসপোর্টের মতো দেখতে বক্স বানানো হলো যেহেতু ছবি নেই -->
+            <div class="passport-placeholder">
+                <div class="pass-book red-pass"></div>
+                <div class="pass-book blue-pass"></div>
+                <div class="pass-book green-pass" style="color:white; font-size:10px; padding:5px; text-align:center;">PASSPORT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-btn">Disclaimer</div>
+        <div class="footer-btn">Copyright<br><span style="font-size:10px">Rohosso All Rights</span></div>
+        <div class="footer-btn">Privacy</div>
+    </div>
+
+</body>
+</html>
